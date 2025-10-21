@@ -3,7 +3,7 @@ import { HiOutlineLogin } from 'react-icons/hi';
 
 const Navbar = () => {
     return (
-        <div className='bg-gray-100'>
+        <div className='shadow-md'>
             <div className="navbar  container mx-auto ">
   <div className="navbar-start">
     <div className="dropdown">
@@ -26,7 +26,7 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    <a className="btn  font-semibold"><HiOutlineLogin />Login</a>
+    <a className="btn bg-gradient-to-r from-orange-500 to-pink-600 text-white font-semibold px-6 py-2 rounded-lg shadow-md hover:from-pink-600 hover:to-orange-500 transition-all duration-300 hover:scale-105 "><HiOutlineLogin />Login</a>
   </div>
 </div>
         </div>
