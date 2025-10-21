@@ -5,7 +5,8 @@ import PopularToys from '../Pages/PopularToys';
 
 const Home = () => {
     return (
-        <div className='container mx-auto'>
+        <div  className='container mx-auto'>
+           <title>Kidz-Corner-Home</title>
             <Slider></Slider>
             <PopularToys></PopularToys>
         </div>

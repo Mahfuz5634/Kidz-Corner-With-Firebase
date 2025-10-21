@@ -1,37 +1,87 @@
 import React from 'react';
 import { HiOutlineLogin } from 'react-icons/hi';
 import { NavLink } from 'react-router';
+import logo from '../assets/download.jfif'
 
 const Navbar = () => {
-    return (
-        <div className='shadow-md bg-gray-50'>
-            <div className="navbar  container mx-auto ">
-  <div className="navbar-start">
-    <div className="dropdown">
-      <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
-      </div>
-      <ul
-        tabIndex="-1"
-        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Home</a></li>
-        <li><a>My Profile</a></li>
-      </ul>
-    </div>
-    <a className="text-2xl font-serif font-semibold shadow-text-sm ">KidzCorner</a>
-  </div>
-  <div className="navbar-center hidden lg:flex">
-    <ul className="gap-4 menu-horizontal px-1">
-      <li className='font-bold cursor-pointer hover:scale-105 font-serif opacity-95'><NavLink to={'/'} className={({isActive})=>(isActive? "border-b-1":"")}>Home</NavLink></li>
-     <li className='font-bold cursor-pointer hover:scale-105 font-serif opacity-95'><NavLink to={'/myprofile'} className={({isActive})=>(isActive? "border-b-1":"")}>My Profile</NavLink></li>
-    </ul>
-  </div>
-  <div className="navbar-end">
-    <a className="btn bg-gradient-to-r from-orange-500 to-pink-600 text-white font-semibold px-6 py-2 rounded-lg shadow-md hover:from-pink-600 hover:to-orange-500 transition-all duration-300 hover:scale-105 "><HiOutlineLogin />Login</a>
-  </div>
-</div>
+  return (
+    <nav className="bg-white shadow-lg">
+      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+        {/* Logo */}
+        <div className="flex items-center">
+            <span><img className='h-[45px] w-[45px]' src={logo} alt="" /></span>
+          <a className="text-3xl font-serif font-bold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
+            KidzCorner
+          </a>
         </div>
-    );
+
+        {/* Menu for large screens */}
+        <div className="hidden lg:flex space-x-8">
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              isActive
+                ? "text-[#239EAB] border-b-2 border-[#31A9B6] font-semibold transition-colors"
+                : "text-gray-700 hover:text-[#3EB3C1] font-semibold transition-colors"
+            }
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/myprofile"
+            className={({ isActive }) =>
+              isActive
+                ? "text-[#239EAB] border-b-2 border-[#31A9B6] font-semibold transition-colors"
+                : "text-gray-700 hover:text-[#4CBECD] font-semibold transition-colors"
+            }
+          >
+            My Profile
+          </NavLink>
+        </div>
+
+        {/* Login button */}
+        <div className="flex items-center">
+          <button className="flex items-center bg-gradient-to-r from-[#239EAB] via-[#3EB3C1] to-[#59C9D8] text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:from-[#4CBECD] hover:via-[#67D3E3] hover:to-[#74DEEE] transition-all duration-300 hover:scale-105">
+            <HiOutlineLogin className="mr-2 text-lg" />
+            Login
+          </button>
+
+          {/* Mobile menu button */}
+          <div className="lg:hidden ml-4">
+            <div className="dropdown">
+              <label tabIndex={0} className="btn btn-ghost p-2">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6 text-gray-700"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </label>
+              <ul
+                tabIndex={0}
+                className="dropdown-content menu p-2 shadow bg-white rounded-box w-40 mt-2"
+              >
+                <li>
+                  <NavLink to="/">Home</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/myprofile">My Profile</NavLink>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
 };
 
 export default Navbar;
