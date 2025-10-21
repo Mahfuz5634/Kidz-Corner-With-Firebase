@@ -1,9 +1,10 @@
 import React from 'react';
 import { HiOutlineLogin } from 'react-icons/hi';
+import { NavLink } from 'react-router';
 
 const Navbar = () => {
     return (
-        <div className='shadow-md'>
+        <div className='shadow-md bg-gray-50'>
             <div className="navbar  container mx-auto ">
   <div className="navbar-start">
     <div className="dropdown">
@@ -17,12 +18,12 @@ const Navbar = () => {
         <li><a>My Profile</a></li>
       </ul>
     </div>
-    <a className="text-2xl font-serif font-semibold shadow-text-sm">KidzCorner</a>
+    <a className="text-2xl font-serif font-semibold shadow-text-sm ">KidzCorner</a>
   </div>
   <div className="navbar-center hidden lg:flex">
-    <ul className="menu menu-horizontal px-1">
-      <li className='font-semibold'><a>Home</a></li>
-      <li className='font-semibold'><a>My Profile</a></li>
+    <ul className="gap-4 menu-horizontal px-1">
+      <li className='font-bold cursor-pointer hover:scale-105 font-serif opacity-95'><NavLink to={'/'} className={({isActive})=>(isActive? "border-b-1":"")}>Home</NavLink></li>
+     <li className='font-bold cursor-pointer hover:scale-105 font-serif opacity-95'><NavLink to={'/myprofile'} className={({isActive})=>(isActive? "border-b-1":"")}>My Profile</NavLink></li>
     </ul>
   </div>
   <div className="navbar-end">

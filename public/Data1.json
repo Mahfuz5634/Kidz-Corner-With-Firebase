@@ -1,0 +1,74 @@
+[
+  {
+    "toyId": 1,
+    "toyName": "LEGO Classic Bricks Bricks Bricks",
+    "sellerName": "LEGO",
+    "sellerEmail": "contact@lego.com",
+    "price": 49.99,
+    "rating": 4.8,
+    "availableQuantity": 100,
+    "description": "A timeless set of colorful Lego bricks that encourages creativity and problem-solving. Kids can build anything they imagine, from houses to vehicles.",
+    "pictureURL": "https://m.media-amazon.com/images/I/91+f0gk6l2L._AC_SL1500_.jpg",
+    "subCategory": "Building Blocks"
+  },
+  {
+    "toyId": 2,
+    "toyName": "Barbie Dreamhouse",
+    "sellerName": "Mattel",
+    "sellerEmail": "support@mattel.com",
+    "price": 199.99,
+    "rating": 4.7,
+    "availableQuantity": 50,
+    "description": "A 3-story Barbie Dreamhouse with a pool slide, pet elevator, and over 75 accessories for endless imaginative play.",
+    "pictureURL": "https://m.media-amazon.com/images/I/81Q9z3mGJ0L._AC_SL1500_.jpg",
+    "subCategory": "Dollhouses"
+  },
+  {
+    "toyId": 3,
+    "toyName": "Hot Wheels Track Set",
+    "sellerName": "Mattel",
+    "sellerEmail": "support@mattel.com",
+    "price": 29.99,
+    "rating": 4.6,
+    "availableQuantity": 200,
+    "description": "A dynamic Hot Wheels track set that allows kids to build and race their own cars, enhancing their creativity and motor skills.",
+    "pictureURL": "https://m.media-amazon.com/images/I/81+3hD1S0gL._AC_SL1500_.jpg",
+    "subCategory": "Race Tracks"
+  },
+  {
+    "toyId": 4,
+    "toyName": "Play-Doh Kitchen Creations",
+    "sellerName": "Hasbro",
+    "sellerEmail": "service@hasbro.com",
+    "price": 19.99,
+    "rating": 4.5,
+    "availableQuantity": 150,
+    "description": "A Play-Doh set that lets kids create their own pretend meals, fostering imaginative play and fine motor skills.",
+    "pictureURL": "https://m.media-amazon.com/images/I/81vZqfLZyHL._AC_SL1500_.jpg",
+    "subCategory": "Creative Play"
+  },
+  {
+    "toyId": 5,
+    "toyName": "Fisher-Price Laugh & Learn Smart Stages Chair",
+    "sellerName": "Fisher-Price",
+    "sellerEmail": "support@fisher-price.com",
+    "price": 59.99,
+    "rating": 4.7,
+    "availableQuantity": 120,
+    "description": "An interactive chair that introduces toddlers to numbers, letters, and shapes through songs and phrases.",
+    "pictureURL": "https://m.media-amazon.com/images/I/81v6W9zj5-L._AC_SL1500_.jpg",
+    "subCategory": "Interactive Toys"
+  },
+  {
+    "toyId": 6,
+    "toyName": "NERF N-Strike Elite Disruptor",
+    "sellerName": "Hasbro",
+    "sellerEmail": "service@hasbro.com",
+    "price": 14.99,
+    "rating": 4.6,
+    "availableQuantity": 300,
+    "description": "A powerful NERF blaster that offers fast-firing action and a rotating drum for quick reloads.",
+    "pictureURL": "https://m.media-amazon.com/images/I/81j5v5Z5QAL._AC_SL1500_.jpg",
+    "subCategory": "Blasters"
+  }
+]

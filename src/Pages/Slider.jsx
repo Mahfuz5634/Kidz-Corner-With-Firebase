@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import img1 from '../assets/51hAJvFi7-L._AC_SL1012_.jpg';
 import img2 from '../assets/71G-2MmkVQL._AC_SL1500_.jpg';
 import img3 from '../assets/81HO-y+FIdL._AC_UL320_.jpg';
+import img4 from '../assets/71rGcAPlySL._AC_SX522_.jpg'
 
 // Swiper styles
 import 'swiper/css';
@@ -20,12 +21,13 @@ const Slider = () => {
       
       {/* Title */}
       <div className="text-center mb-4">
-        <h2 className="text-3xl sm:text-3xl md:text-4xl font-bold text-orange-600">
-          Featured <span className="text-pink-600">Toys</span>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-orange-600">
+          Featured <span className="text-[#ec2368]">Toys</span>
         </h2>
         <p className="text-gray-600 mt-2 text-sm sm:text-base md:text-lg">
           Discover the most loved toys for your kids!
         </p>
+        
       </div>
 
       {/* Slider */}
@@ -61,6 +63,13 @@ const Slider = () => {
           <SwiperSlide>
             <img
               src={img3}
+              alt="Toy 3"
+              className="w-full h-full object-contain p-5 "
+            />
+          </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src={img4}
               alt="Toy 3"
               className="w-full h-full object-contain p-5 "
             />
