@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { HiH1 } from 'react-icons/hi2';
 import ToyCard from './ToyCard';
 
 const PopularToys = () => {
