@@ -2,12 +2,13 @@ import { User } from "lucide-react";
 import React, { useContext, useState } from "react";
 import { NavLink } from "react-router";
 import { AuthContext } from "../ContextApi/AuthContext";
-import { updateProfile } from "firebase/auth";
+import { GoogleAuthProvider, signInWithPopup, updateProfile } from "firebase/auth";
 import { toast } from "react-toastify";
 
 const RegisterPage = () => {
     const [error,seterror]=useState('')
-    const {SignInFunc}=useContext(AuthContext);
+    const {SignInFunc,auth}=useContext(AuthContext);
+    const provider = new GoogleAuthProvider()
   const handlesignin=(e)=>{
     e.preventDefault();
     const name=e.target.name.value;
@@ -77,6 +78,14 @@ const RegisterPage = () => {
     
   }
 
+  const googlesignin =()=>{
+        signInWithPopup(auth,provider)
+        .then( toast.success("Register Account Succesfully"))
+        .cathc(error=>{
+          toast.error("Something went wrong: " + error.message);
+        })
+  }
+
   return (
     <div className="container mx-auto flex flex-col justify-center items-center min-h-screen">
          <title>Kidz-Corner-Register</title>
@@ -140,7 +149,7 @@ const RegisterPage = () => {
             </form>
 
             {/* Google Login */}
-            <button className="btn bg-white text-black border-[#e5e5e5] ">
+            <button onClick={googlesignin} className="btn bg-white text-black border-[#e5e5e5] ">
               <svg
                 aria-label="Google logo"
                 width="16"

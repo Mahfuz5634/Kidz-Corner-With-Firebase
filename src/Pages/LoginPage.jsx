@@ -3,11 +3,14 @@ import { Navigate, NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../ContextApi/AuthContext";
 import { toast } from "react-toastify";
 import Navbar from "./Navbar";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 
 
 const LoginPage = () => {
- const {LogInFunc}=useContext(AuthContext)
+ const {user,LogInFunc,auth}=useContext(AuthContext)
  const navigate =useNavigate();
+ const provider = new GoogleAuthProvider();
+   console.log({user});
  
   const handlelogin=(e)=>{
     e.preventDefault();
@@ -35,9 +38,17 @@ const LoginPage = () => {
       toast.error(`⚠️ ${error.message}`);
   }
 });
-
-    
-  }
+}
+const googlelogin =()=>{
+      signInWithPopup(auth,provider)
+      .then(()=>{
+         toast.success("Successfully Logged In");
+        navigate('/');
+      })
+      .catch(error=>{
+        toast.error(error.message)
+})
+}
   return (
     <div className="container mx-auto flex flex-col justify-center items-center">
         <title>Kidz-Corner-Login</title>
@@ -75,7 +86,7 @@ const LoginPage = () => {
               Login
             </button>
             </form>
-            <button className="btn bg-white text-black border-[#e5e5e5]">
+            <button onClick={googlelogin} className="btn bg-white text-black border-[#e5e5e5]">
               <svg
                 aria-label="Google logo"
                 width="16"
@@ -107,13 +118,11 @@ const LoginPage = () => {
             </button>
             <p className="text-center text-gray-500 mt-4">
               Don't have an account?{" "}
-              <a
-                href="#"
-                className="text-blue-500 font-semibold link link-hover"
-              >
-                <NavLink to={'/register'}>Sign Up</NavLink>
-              </a>
+              
+                <NavLink className="text-blue-500 font-semibold link link-hover" to={'/register'}>Sign Up</NavLink>
+             
             </p>
+          
           </div>
         </div>
       </div>
