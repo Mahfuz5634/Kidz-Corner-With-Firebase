@@ -18,12 +18,28 @@ import img5 from '../assets/51hAJvFi7-L._AC_SL1012_.jpg';
 
 const JustCheck = () => {
   return (
-    <div className="hero min-h-[90vh] overflow-hidden">
-      <div className="hero-content flex-col lg:flex-row-reverse gap-10 lg:gap-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="hero min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="hero-content flex flex-col-reverse lg:flex-row items-center justify-center gap-10 lg:gap-16 w-full max-w-7xl">
+
+        {/* === Left Side (Text Content) === */}
+        <div className="w-full lg:w-1/2 text-center lg:text-left flex flex-col items-center lg:items-start">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#239EAB] leading-tight">
+            Welcome to <span className="text-[#59C9D8]">KidzCorner!</span>
+          </h1>
+          <p className="py-4 md:py-6 text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-md">
+            Discover a world of joy and creativity with our wide collection of
+            educational and fun toys for kids of all ages. At KidzCorner, we bring
+            happiness, imagination, and learning together — helping every child
+            grow while they play!
+          </p>
+          <button className="btn bg-gradient-to-r from-[#239EAB] to-[#59C9D8] text-white border-none hover:scale-105 transition-transform">
+            Explore Toys
+          </button>
+        </div>
 
         {/* === Right Side (Slider) === */}
-        <div className="w-full lg:w-1/2 flex justify-center">
-          <div className="w-full max-w-[500px] rounded-lg overflow-hidden ">
+        <div className="w-full lg:w-1/2 flex justify-center items-center">
+          <div className="w-full max-w-[400px] sm:max-w-[450px] md:max-w-[500px] rounded-lg overflow-hidden">
             <Swiper
               spaceBetween={20}
               centeredSlides={true}
@@ -34,14 +50,14 @@ const JustCheck = () => {
               pagination={{ clickable: true }}
               navigation={true}
               modules={[Autoplay, Pagination, Navigation]}
-              className="mySwiper w-full h-[250px] sm:h-[320px] md:h-[400px]"
+              className="mySwiper w-full h-[220px] sm:h-[300px] md:h-[380px]"
             >
               {[img1, img2, img3, img4, img5].map((img, index) => (
                 <SwiperSlide key={index}>
                   <img
                     src={img}
                     alt={`Toy ${index + 1}`}
-                    className="w-full h-full object-contain bg-white p-10"
+                    className="w-full h-full object-contain bg-white p-6 sm:p-8 md:p-10"
                   />
                 </SwiperSlide>
               ))}
@@ -49,21 +65,6 @@ const JustCheck = () => {
           </div>
         </div>
 
-        {/* === Left Side (Text Content) === */}
-        <div className="w-full lg:w-1/2 text-center lg:text-left">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-[#239EAB]">
-            Welcome to <span className="text-[#59C9D8]">KidzCorner!</span>
-          </h1>
-          <p className="py-6 text-gray-600 text-base md:text-lg leading-relaxed">
-            Discover a world of joy and creativity with our wide collection of
-            educational and fun toys for kids of all ages. At KidzCorner, we bring
-            happiness, imagination, and learning together — helping every child
-            grow while they play!
-          </p>
-          <button className="btn bg-gradient-to-r from-[#239EAB] to-[#59C9D8] text-white border-none hover:scale-105 transition-transform">
-            Explore Toys
-          </button>
-        </div>
       </div>
     </div>
   );
