@@ -47,10 +47,12 @@ const Navbar = () => {
 
         {/* Login button */}
         <div className="flex items-center">
+            <Link to='/login'>
           <button className="flex items-center bg-gradient-to-r from-[#239EAB] via-[#3EB3C1] to-[#59C9D8] text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:from-[#4CBECD] hover:via-[#67D3E3] hover:to-[#74DEEE] transition-all duration-300 hover:scale-105">
             <HiOutlineLogin className="mr-2 text-lg" />
-            <Link to={'/login'}> Login</Link>
+           Login
           </button>
+          </Link>
 
           {/* Mobile menu button */}
           <div className="lg:hidden ml-4">
