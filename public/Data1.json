@@ -70,5 +70,30 @@
     "description": "A powerful NERF blaster that offers fast-firing action and a rotating drum for quick reloads.",
     "pictureURL": "https://i.ibb.co.com/n8wYPd0k/81-F8-SVBs-HYL-AC-SX569.jpg",
     "subCategory": "Blasters"
-  }
+  },
+  {
+  "toyId": 7,
+  "toyName": "LEGO City Police Station",
+  "sellerName": "LEGO",
+  "sellerEmail": "support@lego.com",
+  "price": 129.99,
+  "rating": 4.8,
+  "availableQuantity": 150,
+  "description": "A detailed LEGO City Police Station set with multiple vehicles, figures, and interactive play features.",
+  "pictureURL": "https://i.ibb.co.com/3ycZ4Nfy/G4-MCBKZ9-RZ-603167-original.jpg",
+  "subCategory": "Building Sets"
+},
+{
+  "toyId": 8,
+  "toyName": "Hot Wheels Track Builder Set",
+  "sellerName": "Mattel",
+  "sellerEmail": "service@mattel.com",
+  "price": 49.99,
+  "rating": 4.5,
+  "availableQuantity": 250,
+  "description": "A Hot Wheels track set that lets kids build loops, jumps, and stunts for their cars, providing endless racing fun.",
+  "pictureURL": "https://i.ibb.co.com/4wksK5M3/f0031f79e87242ad41a955f930e1c681ea0bb607-b8a9b774-83c9-4e1a-b8e9-5c286f6ac516.jpg",
+  "subCategory": "Vehicles"
+}
+
 ]

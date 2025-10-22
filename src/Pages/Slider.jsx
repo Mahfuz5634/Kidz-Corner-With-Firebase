@@ -24,10 +24,10 @@ const JustCheck = () => {
 
         {/* === Left Side (Text Content) === */}
         <div className="w-full lg:w-1/2 text-center lg:text-left flex flex-col items-center lg:items-start">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#239EAB] leading-tight">
+          <h1 className="text-4xl md:text-4xl lg:text-5xl font-extrabold text-[#239EAB] leading-tight">
             Welcome to <span className="text-[#59C9D8]">KidzCorner!</span>
           </h1>
-          <p className="py-4 md:py-6 text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-md">
+          <p className="py-4 text-justify md:py-6 text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-md">
             Discover a world of joy and creativity with our wide collection of
             educational and fun toys for kids of all ages. At KidzCorner, we bring
             happiness, imagination, and learning together — helping every child

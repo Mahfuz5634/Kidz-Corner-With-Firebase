@@ -12,7 +12,7 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center">
             <span className='hidden md:inline-block'><img className='h-[20px] w-[20px]' src={logo} alt="" /></span>
-          <a className="text-2xl font-serif font-semibold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
+          <a className="text-3xl font-serif font-semibold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
             KidzCorner
           </a>
         </div>
