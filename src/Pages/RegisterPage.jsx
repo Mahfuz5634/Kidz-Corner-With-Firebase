@@ -1,4 +1,4 @@
-import { User } from "lucide-react";
+import { Eye, EyeOff, User } from "lucide-react";
 import React, { useContext, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../ContextApi/AuthContext";
@@ -8,6 +8,7 @@ import { toast } from "react-toastify";
 const RegisterPage = () => {
     const [error,seterror]=useState('')
     const {SignInFunc,auth}=useContext(AuthContext);
+    const [see,setsee] = useState(false);
     const provider = new GoogleAuthProvider()
     const navigate =useNavigate();
   const handlesignin=(e)=>{
@@ -137,14 +138,20 @@ const RegisterPage = () => {
             </div>
 
             {/* Password */}
-            <div className="form-control mt-4">
+            <div className="form-control mt-4 relative">
               <label className="label font-semibold">Password</label>
               <input
                 name="password"
-                type="password"
+                type={see?'text':'password'}
                 placeholder="Enter your password"
                 className="input input-bordered w-full"
               />
+              <button type="button"
+                onClick={()=>setsee(!see)}
+                className="absolute right-3 top-8 z-10"
+              >
+                 {see?<EyeOff size={20}/>:<Eye size={20}/>}
+              </button>
             </div>
             <p className="text-rose-400">{error}</p>
 

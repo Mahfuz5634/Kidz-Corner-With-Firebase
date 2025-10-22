@@ -1,18 +1,22 @@
-import React, { useContext } from "react";
-import { Navigate, NavLink, useNavigate } from "react-router";
+import React, { useContext, useState } from "react";
+import { Navigate, NavLink, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../ContextApi/AuthContext";
 import { toast } from "react-toastify";
 import Navbar from "./Navbar";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { Eye, EyeOff } from "lucide-react";
 
 
 const LoginPage = () => {
  const {user,LogInFunc,auth}=useContext(AuthContext)
  const navigate =useNavigate();
+ const location= useLocation();
+  const [see,setsee] = useState(false);
  const provider = new GoogleAuthProvider();
    console.log({user});
  
   const handlelogin=(e)=>{
+    
     e.preventDefault();
     const email=e.target.email.value;
     const password=e.target.password.value;
@@ -20,7 +24,7 @@ const LoginPage = () => {
     .then(() => {
       toast.success("Successfully Logged In");
       e.target.reset();
-      navigate('/');
+      navigate(`${location.state? location.state:'/'}`);
      
     })
     .catch((error) => {
@@ -43,7 +47,7 @@ const googlelogin =()=>{
       signInWithPopup(auth,provider)
       .then(()=>{
          toast.success("Successfully Logged In");
-        navigate('/');
+         navigate(`${location.state? location.state:'/'}`);
       })
       .catch(error=>{
         toast.error(error.message)
@@ -68,20 +72,27 @@ const googlelogin =()=>{
                 className="input input-bordered w-full"
               />
             </div>
-            <div className="form-control mt-4">
+           <div className="form-control mt-4 relative">
               <label className="label font-semibold">Password</label>
               <input
-               name="password"
-                type="password"
+                name="password"
+                type={see?'text':'password'}
                 placeholder="Enter your password"
                 className="input input-bordered w-full"
               />
+              <button type="button"
+                onClick={()=>setsee(!see)}
+                className="absolute right-3 top-8 z-10"
+              >
+                 {see?<EyeOff size={20}/>:<Eye size={20}/>}
+              </button>
+            </div>
               <label className="label">
                 <a href="#" className="link link-hover text-blue-500">
                   Forgot password?
                 </a>
               </label>
-            </div>
+            
             <button className="btn btn-gradient btn-block mt-6 bg-gradient-to-r from-[#F2994A] to-[#F2C94C] text-white font-bold hover:from-[#F2C94C] hover:to-[#F2994A] transition-all">
               Login
             </button>

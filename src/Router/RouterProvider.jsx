@@ -4,6 +4,8 @@ import { Component } from "react";
 import Home from "../Components/Home";
 import LoginPage from "../Pages/LoginPage";
 import RegisterPage from "../Pages/RegisterPage";
+import Profile from "../Pages/Profile";
+import PrivateRoute from "./PrivateRoute";
 
 export const router =createBrowserRouter([
     {
@@ -22,6 +24,10 @@ export const router =createBrowserRouter([
            {
             path:'/register',
             Component:RegisterPage
+           },
+           {
+            path:'/myprofile',
+            element:<PrivateRoute><Profile></Profile></PrivateRoute>
            }
         ]
 
