@@ -1,20 +1,98 @@
-import React from "react";
+import { User } from "lucide-react";
+import React, { useContext, useState } from "react";
 import { NavLink } from "react-router";
+import { AuthContext } from "../ContextApi/AuthContext";
+import { updateProfile } from "firebase/auth";
+import { toast } from "react-toastify";
 
 const RegisterPage = () => {
+    const [error,seterror]=useState('')
+    const {SignInFunc}=useContext(AuthContext);
+  const handlesignin=(e)=>{
+    e.preventDefault();
+    const name=e.target.name.value;
+    const email=e.target.email.value;
+    const photo=e.target.photo.value;
+    const password=e.target.password.value;
+    console.log(name,email,password);
+
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z]).{6,}$/;
+    if(!passwordRegex.test(password)){
+        seterror('Password must be at least 6 characters long and include at least one uppercase and one lowercase letter.')
+        return;
+    }
+
+
+    SignInFunc(email,password)
+    .then(res=>{
+        updateProfile(res.user,{
+            displayName: name,
+          photoURL: photo
+        })
+        .then(()=>{
+            toast.success("Register Account Succesfully")
+             e.target.reset();
+        })
+       .catch((error) => {
+    switch(error.code){
+        case 'auth/email-already-in-use':
+            toast.error("This email is already registered. Please login or use another email.");
+            break;
+        case 'auth/invalid-email':
+            toast.error("Invalid email format. Please enter a valid email.");
+            break;
+        case 'auth/operation-not-allowed':
+            toast.error("Email/password accounts are not enabled. Contact support.");
+            break;
+        case 'auth/weak-password':
+            toast.error("Password is too weak. Must be at least 6 characters long and include uppercase & lowercase letters.");
+            break;
+        default:
+            toast.error("Something went wrong: " + error.message);
+    }
+});
+
+
+    })
+    .catch((error) => {
+    switch(error.code){
+        case 'auth/email-already-in-use':
+            toast.error("This email is already registered. Please login or use another email.");
+            break;
+        case 'auth/invalid-email':
+            toast.error("Invalid email format. Please enter a valid email.");
+            break;
+        case 'auth/operation-not-allowed':
+            toast.error("Email/password accounts are not enabled. Contact support.");
+            break;
+        case 'auth/weak-password':
+            toast.error("Password is too weak. Must be at least 6 characters long and include uppercase & lowercase letters.");
+            break;
+        default:
+            toast.error("Something went wrong: " + error.message);
+    }
+});
+
+
+    
+  }
+
   return (
     <div className="container mx-auto flex flex-col justify-center items-center min-h-screen">
+         <title>Kidz-Corner-Register</title>
       <div className="hero w-full max-w-4xl">
         <div className="card w-full max-w-sm bg-white shadow-2xl rounded-2xl">
           <div className="card-body">
             <h2 className="text-2xl font-bold text-center mb-4">
               Register at KidzCorner
             </h2>
-
+            <form onSubmit={handlesignin}>
+                
             {/* Name */}
             <div className="form-control">
               <label className="label font-semibold">Name</label>
               <input
+                name="name"
                 type="text"
                 placeholder="Enter your name"
                 className="input input-bordered w-full"
@@ -25,6 +103,7 @@ const RegisterPage = () => {
             <div className="form-control mt-4">
               <label className="label font-semibold">Email</label>
               <input
+                 name="email"
                 type="email"
                 placeholder="Enter your email"
                 className="input input-bordered w-full"
@@ -35,6 +114,7 @@ const RegisterPage = () => {
             <div className="form-control mt-4">
               <label className="label font-semibold">Photo URL</label>
               <input
+                name="photo"
                 type="text"
                 placeholder="Enter your photo URL"
                 className="input input-bordered w-full"
@@ -45,16 +125,19 @@ const RegisterPage = () => {
             <div className="form-control mt-4">
               <label className="label font-semibold">Password</label>
               <input
+                name="password"
                 type="password"
                 placeholder="Enter your password"
                 className="input input-bordered w-full"
               />
             </div>
+            <p className="text-rose-400">{error}</p>
 
             {/* Register Button */}
-            <button className="btn btn-gradient btn-block mt-6 bg-gradient-to-r from-[#F2994A] to-[#F2C94C] text-white font-bold hover:from-[#F2C94C] hover:to-[#F2994A] transition-all">
+            <button type="submit" className="btn btn-gradient btn-block mt-6 bg-gradient-to-r from-[#F2994A] to-[#F2C94C] text-white font-bold hover:from-[#F2C94C] hover:to-[#F2994A] transition-all">
               Register
             </button>
+            </form>
 
             {/* Google Login */}
             <button className="btn bg-white text-black border-[#e5e5e5] ">
@@ -91,12 +174,10 @@ const RegisterPage = () => {
             {/* Link to Login */}
             <p className="text-center text-gray-500 mt-4">
               Already have an account?{" "}
-              <a
-                href="/login"
-                className="text-blue-500 font-semibold link link-hover"
-              >
-               <NavLink to={'/login'}>Login</NavLink>
-              </a>
+                
+            
+               <NavLink className="text-blue-500 font-semibold link link-hover" to={'/login'}>Login</NavLink>
+              
             </p>
           </div>
         </div>

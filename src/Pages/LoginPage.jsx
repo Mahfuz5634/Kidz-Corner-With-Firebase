@@ -4,6 +4,7 @@ import { NavLink } from "react-router";
 const LoginPage = () => {
   return (
     <div className="container mx-auto flex flex-col justify-center items-center">
+        <title>Kidz-Corner-Login</title>
       <div className="hero w-full max-w-4xl ">
         <div className="card w-full max-w-sm bg-white shadow-2xl rounded-2xl">
           <div className="card-body">
