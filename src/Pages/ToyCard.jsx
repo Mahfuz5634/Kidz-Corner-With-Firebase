@@ -1,8 +1,14 @@
 import React from 'react';
 import { Star } from 'lucide-react';
+import { useNavigate } from 'react-router';
 
 const ToyCard = ({ toy }) => {
   const { toyName, rating, availableQuantity, price, pictureURL } = toy;
+  const  navigate = useNavigate();
+  const handlepage =()=>{
+
+      navigate(`/card-details/${toy.toyId}`)
+  }
 
   return (
     <div className="w-[270px] h-[420px] bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between mx-auto">
@@ -39,7 +45,7 @@ const ToyCard = ({ toy }) => {
         </div>
 
         {/* Button */}
-        <button className="w-full py-2 mt-auto rounded-lg bg-gradient-to-r from-[#239EAB] to-[#59C9D8] text-white font-semibold hover:scale-105 transition-transform">
+        <button onClick={handlepage} className="w-full py-2 mt-auto rounded-lg bg-gradient-to-r from-[#239EAB] to-[#59C9D8] text-white font-semibold hover:scale-105 transition-transform">
           View More
         </button>
       </div>

@@ -6,6 +6,7 @@ import LoginPage from "../Pages/LoginPage";
 import RegisterPage from "../Pages/RegisterPage";
 import Profile from "../Pages/Profile";
 import PrivateRoute from "./PrivateRoute";
+import CardDetails from "../Pages/CardDetails";
 
 export const router =createBrowserRouter([
     {
@@ -28,6 +29,10 @@ export const router =createBrowserRouter([
            {
             path:'/myprofile',
             element:<PrivateRoute><Profile></Profile></PrivateRoute>
+           },
+           {
+            path:'/card-details/:id',
+            element:<PrivateRoute><CardDetails></CardDetails></PrivateRoute>
            }
         ]
 
