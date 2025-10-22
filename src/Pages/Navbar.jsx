@@ -2,6 +2,8 @@ import React from 'react';
 import { HiOutlineLogin } from 'react-icons/hi';
 import { NavLink } from 'react-router';
 import logo from '../assets/download.jfif'
+import { IoMdHome } from 'react-icons/io';
+import { CgProfile } from 'react-icons/cg';
 
 const Navbar = () => {
   return (
@@ -9,8 +11,8 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center">
-            <span><img className='h-[45px] w-[45px]' src={logo} alt="" /></span>
-          <a className="text-3xl font-serif font-bold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
+            <span className='hidden md:inline-block'><img className='h-[20px] w-[20px]' src={logo} alt="" /></span>
+          <a className="text-2xl font-serif font-semibold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
             KidzCorner
           </a>
         </div>
@@ -25,7 +27,9 @@ const Navbar = () => {
                 : "text-gray-700 hover:text-[#3EB3C1] font-semibold transition-colors"
             }
           >
-            Home
+          <div className='flex justify-center items-center gap-1'>
+             <span><IoMdHome /></span> Home
+          </div>
           </NavLink>
           <NavLink
             to="/myprofile"
@@ -35,7 +39,9 @@ const Navbar = () => {
                 : "text-gray-700 hover:text-[#4CBECD] font-semibold transition-colors"
             }
           >
-            My Profile
+          <div className='flex justify-center items-center gap-1'>
+             <span><CgProfile /></span> My Profile
+          </div>
           </NavLink>
         </div>
 
