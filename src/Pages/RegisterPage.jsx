@@ -1,6 +1,6 @@
 import { User } from "lucide-react";
 import React, { useContext, useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../ContextApi/AuthContext";
 import { GoogleAuthProvider, signInWithPopup, updateProfile } from "firebase/auth";
 import { toast } from "react-toastify";
@@ -9,6 +9,7 @@ const RegisterPage = () => {
     const [error,seterror]=useState('')
     const {SignInFunc,auth}=useContext(AuthContext);
     const provider = new GoogleAuthProvider()
+    const navigate =useNavigate();
   const handlesignin=(e)=>{
     e.preventDefault();
     const name=e.target.name.value;
@@ -33,6 +34,7 @@ const RegisterPage = () => {
         .then(()=>{
             toast.success("Register Account Succesfully")
              e.target.reset();
+             navigate('/')
         })
        .catch((error) => {
     switch(error.code){
@@ -80,7 +82,11 @@ const RegisterPage = () => {
 
   const googlesignin =()=>{
         signInWithPopup(auth,provider)
-        .then( toast.success("Register Account Succesfully"))
+        .then( ()=>{
+          toast.success("Register Account Succesfully"),
+          navigate('/')
+
+        })
         .cathc(error=>{
           toast.error("Something went wrong: " + error.message);
         })
