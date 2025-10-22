@@ -15,6 +15,7 @@ import img2 from '../assets/71G-2MmkVQL._AC_SL1500_.jpg';
 import img3 from '../assets/81HO-y+FIdL._AC_UL320_.jpg';
 import img4 from '../assets/71rGcAPlySL._AC_SX522_.jpg';
 import img5 from '../assets/51hAJvFi7-L._AC_SL1012_.jpg';
+import { MdOutlineTravelExplore } from 'react-icons/md';
 
 const JustCheck = () => {
   return (
@@ -33,7 +34,7 @@ const JustCheck = () => {
             grow while they play!
           </p>
           <button className="btn bg-gradient-to-r from-[#239EAB] to-[#59C9D8] text-white border-none hover:scale-105 transition-transform">
-            Explore Toys
+            <MdOutlineTravelExplore />Explore Toys
           </button>
         </div>
 
@@ -44,7 +45,7 @@ const JustCheck = () => {
               spaceBetween={20}
               centeredSlides={true}
               autoplay={{
-                delay: 2500,
+                delay: 1800,
                 disableOnInteraction: false,
               }}
               pagination={{ clickable: true }}
