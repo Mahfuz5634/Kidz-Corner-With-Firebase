@@ -21,7 +21,8 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen container my-4 rounded-2xl mx-auto flex items-center justify-center bg-gradient-to-r from-blue-50 to-purple-50 p-4">
+    <div className="min-h-screen container my-4 rounded-2xl mx-auto flex items-center justify-center  p-4">
+        <title>kidz-Corner-Profile</title>
       <div className="max-w-md w-full bg-white rounded-3xl shadow-xl p-6 hover:shadow-2xl transition-all">
         {/* Header */}
         <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">My Profile</h2>
