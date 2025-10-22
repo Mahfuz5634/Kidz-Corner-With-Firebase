@@ -1,7 +1,43 @@
-import React from "react";
-import { NavLink } from "react-router";
+import React, { useContext } from "react";
+import { Navigate, NavLink, useNavigate } from "react-router";
+import { AuthContext } from "../ContextApi/AuthContext";
+import { toast } from "react-toastify";
+import Navbar from "./Navbar";
+
 
 const LoginPage = () => {
+ const {LogInFunc}=useContext(AuthContext)
+ const navigate =useNavigate();
+ 
+  const handlelogin=(e)=>{
+    e.preventDefault();
+    const email=e.target.email.value;
+    const password=e.target.password.value;
+    LogInFunc(email,password)
+    .then(() => {
+      toast.success("Successfully Logged In");
+      e.target.reset();
+      navigate('/');
+     
+    })
+    .catch((error) => {
+  switch (error.code) {
+    case "auth/user-not-found":
+      toast.error("❌ No account found with this email.");
+      break;
+    case "auth/wrong-password":
+      toast.error("❌ Incorrect password. Please try again.");
+      break;
+    case "auth/invalid-email":
+      toast.error("❌ Please enter a valid email address.");
+      break;
+    default:
+      toast.error(`⚠️ ${error.message}`);
+  }
+});
+
+    
+  }
   return (
     <div className="container mx-auto flex flex-col justify-center items-center">
         <title>Kidz-Corner-Login</title>
@@ -11,9 +47,11 @@ const LoginPage = () => {
             <h2 className="text-2xl font-bold text-center mb-4">
               Login to KidzCorner
             </h2>
-            <div className="form-control">
+            <form onSubmit={handlelogin}>
+              <div className="form-control">
               <label className="label font-semibold">Email</label>
               <input
+              name="email"
                 type="email"
                 placeholder="Enter your email"
                 className="input input-bordered w-full"
@@ -22,6 +60,7 @@ const LoginPage = () => {
             <div className="form-control mt-4">
               <label className="label font-semibold">Password</label>
               <input
+               name="password"
                 type="password"
                 placeholder="Enter your password"
                 className="input input-bordered w-full"
@@ -35,6 +74,7 @@ const LoginPage = () => {
             <button className="btn btn-gradient btn-block mt-6 bg-gradient-to-r from-[#F2994A] to-[#F2C94C] text-white font-bold hover:from-[#F2C94C] hover:to-[#F2994A] transition-all">
               Login
             </button>
+            </form>
             <button className="btn bg-white text-black border-[#e5e5e5]">
               <svg
                 aria-label="Google logo"
