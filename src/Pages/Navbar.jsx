@@ -1,6 +1,6 @@
 import React from 'react';
 import { HiOutlineLogin } from 'react-icons/hi';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import logo from '../assets/download.jfif'
 import { IoMdHome } from 'react-icons/io';
 import { CgProfile } from 'react-icons/cg';
@@ -11,7 +11,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center">
-            <span className='hidden md:inline-block'><img className='h-[20px] w-[20px]' src={logo} alt="" /></span>
+            <span className='hidden md:inline-block'><img className='h-[25px] w-[25px]' src={logo} alt="" /></span>
           <a className="text-3xl font-serif font-semibold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
             KidzCorner
           </a>
@@ -49,7 +49,7 @@ const Navbar = () => {
         <div className="flex items-center">
           <button className="flex items-center bg-gradient-to-r from-[#239EAB] via-[#3EB3C1] to-[#59C9D8] text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:from-[#4CBECD] hover:via-[#67D3E3] hover:to-[#74DEEE] transition-all duration-300 hover:scale-105">
             <HiOutlineLogin className="mr-2 text-lg" />
-            Login
+            <Link to={'/login'}> Login</Link>
           </button>
 
           {/* Mobile menu button */}
