@@ -8,7 +8,7 @@ import { Eye, EyeOff } from "lucide-react";
 
 
 const LoginPage = () => {
- const {user,LogInFunc,auth}=useContext(AuthContext)
+ const {user,LogInFunc,auth,setemail}=useContext(AuthContext)
  const navigate =useNavigate();
  const location= useLocation();
   const [see,setsee] = useState(false);
@@ -53,6 +53,7 @@ const googlelogin =()=>{
         toast.error(error.message)
 })
 }
+
   return (
     <div className="container mx-auto flex flex-col justify-center items-center">
         <title>Kidz-Corner-Login</title>
@@ -67,6 +68,7 @@ const googlelogin =()=>{
               <label className="label font-semibold">Email</label>
               <input
               name="email"
+              onChange={e=>setemail(e.target.value)}
                 type="email"
                 placeholder="Enter your email"
                 className="input input-bordered w-full"
@@ -88,9 +90,11 @@ const googlelogin =()=>{
               </button>
             </div>
               <label className="label">
-                <a href="#" className="link link-hover text-blue-500">
+               
+                 <NavLink to={'/forget-pass'}   href="#" className="link link-hover text-blue-500">
                   Forgot password?
-                </a>
+                </NavLink>
+          
               </label>
             
             <button className="btn btn-gradient btn-block mt-6 bg-gradient-to-r from-[#F2994A] to-[#F2C94C] text-white font-bold hover:from-[#F2C94C] hover:to-[#F2994A] transition-all">
@@ -130,7 +134,7 @@ const googlelogin =()=>{
             <p className="text-center text-gray-500 mt-4">
               Don't have an account?{" "}
               
-                <NavLink className="text-blue-500 font-semibold link link-hover" to={'/register'}>Sign Up</NavLink>
+                <NavLink className="text-[#239EAB] font-semibold link link-hover" to={'/register'}>Sign Up</NavLink>
              
             </p>
           

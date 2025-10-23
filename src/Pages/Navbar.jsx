@@ -6,6 +6,7 @@ import { CgProfile } from "react-icons/cg";
 import logo from "../assets/download.jfif";
 import { AuthContext } from "../ContextApi/AuthContext";
 import { toast } from "react-toastify";
+import { FaHistory } from "react-icons/fa";
 
 const Navbar = () => {
   const { user, LogOutFunc } = useContext(AuthContext);
@@ -13,10 +14,10 @@ const Navbar = () => {
   const handleLogout = () => {
     LogOutFunc()
       .then(() => {
-        toast.success('Logout Succesfully')
+        toast.success("Logout Succesfully");
       })
       .catch((error) => {
-        toast.error(error.message)
+        toast.error(error.message);
       });
   };
 
@@ -28,7 +29,7 @@ const Navbar = () => {
           <span className="hidden md:inline-block">
             <img className="h-[25px] w-[25px]" src={logo} alt="logo" />
           </span>
-          <a className="text-3xl font-serif font-semibold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
+          <a className="text-xl md:text-3xl font-serif font-semibold text-[#239EAB] hover:text-[#31A9B6] transition-colors">
             KidzCorner
           </a>
         </div>
@@ -66,13 +67,20 @@ const Navbar = () => {
               My Profile
             </div>
           </NavLink>
+          {user && <NavLink className={({ isActive }) =>
+              isActive
+                ? "text-[#239EAB] border-b-2 border-[#31A9B6] font-semibold transition-colors"
+                : "text-gray-700 hover:text-[#4CBECD] font-semibold transition-colors"
+            }  to="/orders"><div  className="flex justify-center items-center gap-1">
+              
+              <span><FaHistory /></span>
+              <h1>Order History</h1>
+              </div></NavLink>}
         </div>
-
 
         <div className="flex items-center gap-3">
           {user ? (
             <>
-            
               <img
                 src={
                   user.photoURL || "https://i.ibb.co/2WZf3hY/default-avatar.png"
@@ -82,7 +90,6 @@ const Navbar = () => {
                 className="w-10 h-10 rounded-full border-2 border-[#239EAB] cursor-pointer"
               />
 
-    
               <button
                 onClick={handleLogout}
                 className="flex items-center bg-gradient-to-r bg-gradient-to-r from-[#239EAB] via-[#3EB3C1] to-[#59C9D8] text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:from-[#4CBECD] hover:via-[#67D3E3] hover:to-[#74DEEE] transition-all duration-300 hover:scale-105"
@@ -100,7 +107,6 @@ const Navbar = () => {
             </Link>
           )}
 
-   
           <div className="lg:hidden ml-2">
             <div className="dropdown dropdown-end">
               <label tabIndex={0} className="btn btn-ghost p-2">

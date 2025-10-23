@@ -43,6 +43,12 @@ const CardDetails = () => {
           <p><span className="font-semibold">Quantity:</span> {toy.availableQuantity}</p>
           <p><span className="font-semibold">Category:</span> {toy.subCategory}</p>
           <p className="text-gray-700">{toy.description}</p>
+          <button
+            type="submit"
+            className="w-[100px] bg-[#239EAB] text-white py-2 rounded-lg hover:bg-[#1C8690] transition"
+          >
+            Buy Now
+          </button>
         </div>
       </div>
 

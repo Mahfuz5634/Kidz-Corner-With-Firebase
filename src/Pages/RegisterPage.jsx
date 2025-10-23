@@ -198,7 +198,7 @@ const RegisterPage = () => {
               Already have an account?{" "}
                 
             
-               <NavLink className="text-blue-500 font-semibold link link-hover" to={'/login'}>Login</NavLink>
+               <NavLink className="text-[#239EAB] font-semibold link link-hover" to={'/login'}>Login</NavLink>
               
             </p>
           </div>
