@@ -1,16 +1,37 @@
-# React + Vite
+# Kidz Corner Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live URL:** [https://kidz-corner-webapp.netlify.app/](https://kidz-corner-webapp.netlify.app/)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Project Purpose
 
-## React Compiler
+Kidz Corner is an interactive and user-friendly web application designed for browsing, purchasing, and managing toys online. It aims to provide a seamless shopping experience for users while allowing account management, order history tracking, and secure authentication.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **User Authentication:** Users can register, log in, and reset their password.
+- **Profile Management:** Users can update their display name and profile picture.
+- **Product Details:** View detailed information about each toy.
+- **Order History:** Users can see their past orders.
+- **Protected Routes:** Certain pages (Profile, Card Details, Orders) are accessible only after login.
+- **Responsive Design:** Works smoothly on mobile, tablet, and desktop screens.
+- **Error Handling:** Proper 404 page for invalid routes.
+- **Optimized UI:** Interactive Navbar and Footer available on all pages.
+
+---
+
+## npm Packages Used
+
+- `react` – Frontend library for building UI components.
+- `react-dom` – React package for DOM rendering.
+- `react-router` – For routing and protected routes.
+- `firebase` – For authentication and backend services.
+- `react-toastify` – For displaying toast notifications.
+- `lucide-react` – Icons for UI components.
+- `react-icons` – Additional icons.
+- `tailwindcss` – For responsive and utility-first CSS styling.
+
+
