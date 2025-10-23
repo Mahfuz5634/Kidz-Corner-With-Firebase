@@ -14,7 +14,7 @@ const PopularToys = () => {
   Popular Toys
 </h1>
 
-          <div className='grid  grid-cols-1 md:grid-cols-4  md:gap-y-4 mb-4'>
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1 lg:gap-y-4 mb-4">
           
          {
             data.map(toy=> <ToyCard toy={toy}></ToyCard>)
