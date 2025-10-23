@@ -43,10 +43,6 @@ export const router = createBrowserRouter([
         path: 'orders',
         element: <PrivateRoute><OrderHistory /></PrivateRoute>,
       },
-      {
-        path: '*',
-        element: <NotFound />,
-      },
     ],
   },
   {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { AuthContext } from '../ContextApi/AuthContext';
+import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
   return (
@@ -9,8 +9,25 @@ const Footer = () => {
         <div>
           <h6 className="footer-title text-xl font-bold mb-4">KidzCorner</h6>
           <p className="max-w-xs">
-            KidzCorner is your one-stop online marketplace for fun and educational toys for kids of all ages. We connect families with local toy sellers to bring joy and learning together.
+            KidzCorner is your one-stop online marketplace for fun and educational toys for kids of all ages. 
+            We connect families with local toy sellers to bring joy and learning together.
           </p>
+          
+          {/* Social Media Icons */}
+          <div className="flex gap-4 mt-4">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-[#3b82f6] transition-colors text-xl">
+              <FaFacebookF />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-[#e1306c] transition-colors text-xl">
+              <FaInstagram />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-[#1DA1F2] transition-colors text-xl">
+              <FaTwitter />
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-[#FF0000] transition-colors text-xl">
+              <FaYoutube />
+            </a>
+          </div>
         </div>
 
         {/* Services */}

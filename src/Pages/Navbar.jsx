@@ -146,7 +146,9 @@ const Navbar = () => {
                   <NavLink to="/myprofile">My Profile</NavLink>
                 </li>
                 <li>
-                  <NavLink to="/orders">Order History</NavLink>
+                 {
+                  user?( <NavLink to="/orders">Order History</NavLink>):''
+                 }
                 </li>
                 
               </ul>
