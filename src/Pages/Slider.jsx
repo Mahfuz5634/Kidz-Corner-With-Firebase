@@ -11,10 +11,10 @@ import { Pagination, Navigation, Autoplay } from 'swiper/modules';
 
 // Images
 import img1 from '../assets/81xwITjC3UL._AC_SL1500_.jpg';
-import img2 from '../assets/71G-2MmkVQL._AC_SL1500_.jpg';
-import img3 from '../assets/81HO-y+FIdL._AC_UL320_.jpg';
-import img4 from '../assets/71rGcAPlySL._AC_SX522_.jpg';
-import img5 from '../assets/51hAJvFi7-L._AC_SL1012_.jpg';
+import img4 from '../assets/71G-2MmkVQL._AC_SL1500_.jpg';
+import img5 from '../assets/81HO-y+FIdL._AC_UL320_.jpg';
+import img2 from '../assets/81zu7iWRTXL._AC_SL1500_.jpg';
+import img3 from '../assets/71B0EbA4sYL._AC_SL1500_.jpg';
 import { MdOutlineTravelExplore } from 'react-icons/md';
 
 const JustCheck = () => {

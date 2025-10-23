@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 import { FaHistory } from "react-icons/fa";
 
 const Navbar = () => {
-  const { user, LogOutFunc } = useContext(AuthContext);
+  const { user, LogOutFunc,loading } = useContext(AuthContext);
 
   const handleLogout = () => {
     LogOutFunc()
@@ -67,7 +67,9 @@ const Navbar = () => {
               My Profile
             </div>
           </NavLink>
-          {user && <NavLink className={({ isActive }) =>
+          {
+            loading?(<span className="loading loading-spinner text-info"></span>):
+            (user && <NavLink className={({ isActive }) =>
               isActive
                 ? "text-[#239EAB] border-b-2 border-[#31A9B6] font-semibold transition-colors"
                 : "text-gray-700 hover:text-[#4CBECD] font-semibold transition-colors"
@@ -75,11 +77,17 @@ const Navbar = () => {
               
               <span><FaHistory /></span>
               <h1>Order History</h1>
-              </div></NavLink>}
+              </div></NavLink>
+              )
+          }
         </div>
 
         <div className="flex items-center gap-3">
-          {user ? (
+          {
+          loading?(
+           <span className="loading loading-spinner text-info"></span>
+          ):
+          user ? (
             <>
               <img
                 src={
@@ -107,6 +115,8 @@ const Navbar = () => {
             </Link>
           )}
 
+        
+          
           <div className="lg:hidden ml-2">
             <div className="dropdown dropdown-end">
               <label tabIndex={0} className="btn btn-ghost p-2">
@@ -135,6 +145,10 @@ const Navbar = () => {
                 <li>
                   <NavLink to="/myprofile">My Profile</NavLink>
                 </li>
+                <li>
+                  <NavLink to="/orders">Order History</NavLink>
+                </li>
+                
               </ul>
             </div>
           </div>

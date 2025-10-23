@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { updateProfile } from "firebase/auth";
 
 const Profile = () => {
-  const { user } = useContext(AuthContext);
+  const { user,setuser,auth } = useContext(AuthContext);
 
   const handleUpdate = (e) => {
     e.preventDefault();
@@ -12,17 +12,20 @@ const Profile = () => {
     const name = e.target.name.value;
     const photoURL = e.target.photoURL.value;
 
-    updateProfile(user, {
+    updateProfile(auth.currentUser, {
       displayName: name,
       photoURL: photoURL,
     })
-      .then(() => toast.success("Profile Updated Successfully!"))
+      .then(() =>{
+        toast.success("Profile Updated Successfully!")
+        setuser({...auth.currentUser,displayName:name,photoURL})
+      })
       .catch((err) => toast.error(err.message));
   };
 
   return (
     <div className="min-h-screen container md:my-4 rounded-2xl mx-auto flex items-center justify-center  md:p-4">
-        <title>kidz-Corner-Profile</title>
+        <title>Kidz-Corner-Profile</title>
       <div className="max-w-md w-full bg-white rounded-3xl shadow-xl p-6 hover:shadow-2xl transition-all">
         {/* Header */}
         <h2 className="text-3xl font-bold mb-6 text-center text-gray-800">My Profile</h2>

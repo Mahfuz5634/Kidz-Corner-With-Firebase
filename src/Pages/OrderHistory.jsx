@@ -1,10 +1,10 @@
 import React from "react";
 
 const fakeOrders = [
-  { id: 1, product: "Remote Car", qty: 1, price: 500, status: "Delivered", date: "2025-10-23" },
-  { id: 2, product: "Soft Teddy Bear", qty: 2, price: 300, status: "Pending", date: "2025-10-22" },
-  { id: 3, product: "Lego Set", qty: 1, price: 1200, status: "Delivered", date: "2025-10-21" },
-  { id: 4, product: "Puzzle Cube", qty: 3, price: 150, status: "Cancelled", date: "2025-10-20" },
+  { id: 1, product: "Remote Car", qty: 1, price: 50, status: "Delivered", date: "2025-10-23" },
+  { id: 2, product: "Soft Teddy Bear", qty: 2, price: 30, status: "Pending", date: "2025-10-22" },
+  { id: 3, product: "Lego Set", qty: 1, price: 120, status: "Delivered", date: "2025-10-21" },
+  { id: 4, product: "Puzzle Cube", qty: 3, price: 15, status: "Cancelled", date: "2025-10-20" },
 ];
 
 const OrderHistory = () => {
@@ -30,7 +30,7 @@ const OrderHistory = () => {
                 <td className="py-2 px-4">{order.id}</td>
                 <td className="py-2 px-4">{order.product}</td>
                 <td className="py-2 px-4">{order.qty}</td>
-                <td className="py-2 px-4">{order.price} BDT</td>
+                <td className="py-2 px-4">{order.price} $</td>
                 <td className={`py-2 px-4 font-semibold ${order.status === "Delivered" ? "text-green-600" : order.status === "Pending" ? "text-yellow-500" : "text-red-500"}`}>
                   {order.status}
                 </td>

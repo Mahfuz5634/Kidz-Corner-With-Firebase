@@ -25,7 +25,7 @@ const AuthProvider = ({children}) => {
     useEffect(()=>{
        const unsubscribe=onAuthStateChanged(auth,(curUSer)=>{
             setuser(curUSer);
-             setLoading(false);
+            setLoading(false);
        })
        return ()=>{
          unsubscribe();
@@ -37,6 +37,7 @@ const AuthProvider = ({children}) => {
       SignInFunc,
       LogInFunc,
       user,
+      setuser,
       LogOutFunc,
       loading,
       setemail,
