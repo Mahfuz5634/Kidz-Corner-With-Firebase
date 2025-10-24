@@ -15,6 +15,13 @@ const CardDetails = () => {
       });
   }, [id]);
 
+  useEffect(() => {
+  if (toy) {
+    document.title = `Kidz-Corner - ${toy.toyName}`;
+  }
+}, [toy]);
+
+
   const handleSubmit = (e) => {
     e.preventDefault();
     toast.success("🎉 Toy Try Request Submitted Successfully!");
@@ -25,6 +32,7 @@ const CardDetails = () => {
 
   return (
     <div className="max-w-4xl mx-auto p-6 my-10 bg-white rounded-xl shadow-lg">
+       
       {/* Toy Info Section */}
       <div className="flex flex-col md:flex-row gap-6">
         <div className="md:w-1/2">
